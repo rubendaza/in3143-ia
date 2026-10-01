@@ -8,7 +8,7 @@ IN3143 Escritura académica para las ingenierías y las ciencias, 2026-2. Parte 
 
 La clase de IA-3 está grabada; esta guía alcanza para hacerlo completo sin haberla visto.
 
-Competencia de la sesión (Description: especificar el encargo: criterios para dirigir y auditar): describirle a un modelo qué es un buen ensayo para este curso, a partir de la rúbrica, y ajustar esa descripción cuando la respuesta no sirve. La descripción es un lente: el modelo aplica lo que le describes y no mira lo que no le describes.
+Competencia de la sesión (Description, «especificar el encargo: criterios para dirigir y auditar»): describirle a un modelo qué es un buen ensayo para este curso, a partir de la rúbrica, y ajustar esa descripción cuando la respuesta no sirve. La descripción es un lente: el modelo aplica lo que le describes y no mira lo que no le describes.
 
 ## Paso 0. Describe tu intención antes de abrir el modelo
 
@@ -39,8 +39,9 @@ Con la lista del paso 1 ya hecha, elige un criterio sobre algo que sospechas que
 1. Abre el [Examinador de borrador](../kit/examinador-de-borrador.html) y copia todo el bloque del prompt en un chat nuevo. En la línea que empieza con "- CRITERIO PROPIO:", dentro de REGLAS, reemplaza el texto entre corchetes por tu criterio. La línea CRITERIO PROPIO del formato de salida, al final, se deja como está.
 2. En el mismo mensaje, pega tu borrador completo, sin título ni lista de referencias, debajo de la línea `---`, en lugar de "[pega aquí tu borrador completo, sin título ni lista de referencias]".
 3. Corre el prompt una segunda vez en otro chat nuevo, con el mismo criterio y el mismo borrador. Guarda las dos respuestas completas.
-4. Si el envío no responde o se corta, copia tu borrador, abre un chat nuevo y vuelve a pegar el prompt completo; el kit trae un recuadro por herramienta. Si se corta de nuevo, pega solo los párrafos 1 a 6 sin la lista de referencias.
-5. Si el modelo devuelve elogios o texto reescrito, responde "reformula respetando el formato". Si te ofrece reescribir un párrafo, no aceptas la oferta y sigues con el diagnóstico; si de todos modos le pides reescribir, ese uso se declara en la Declaración 2.
+4. Si el envío no responde o se corta, copia tu borrador, abre un chat nuevo y vuelve a pegar el prompt completo; el kit trae un recuadro por herramienta. Si se corta de nuevo, inicia sesión con tu cuenta (en Gemini, la institucional) o usa otra de las tres herramientas con el mismo prompt.
+5. Si el modelo devuelve elogios o texto reescrito, responde "reformula respetando el formato". Si te ofrece reescribir un párrafo, no aceptes la oferta y sigue con el diagnóstico; si de todos modos le pides reescribir, ese uso se declara en la Declaración 2.
+6. Si la línea CRITERIO PROPIO mira otra cosa o aplica tu criterio de un modo que no buscabas, cambia la parte del criterio que la desvió, vuelve a correr y anota el ajuste en la tabla del paso 3.
 
 ## Paso 3. Tabla de diagnóstico
 
@@ -52,7 +53,7 @@ Los dos ejemplos son ficticios y corresponden a un ensayo sobre riego automatiza
 | Ejemplo ficticio: en el párrafo 4, la oración de cierre repite la cita de Pérez (2022) sobre ahorro de agua y no menciona la tesis. | Ambos | Sí | Atiendo: la oración no vincula el respaldo con la tesis; reviso ese párrafo. |
 | Ejemplo ficticio: los párrafos 3 y 5 se superponen, ambos tratan del costo de los sensores. | Modelo | No, solo en la corrida 2 | No atiendo: en el párrafo 3 el costo es de instalación y en el 5 de mantención, y mi tesis los separa. |
 
-Regla: lo que aparece en una sola corrida no es un hallazgo del modelo hasta que tú lo confirmes en el texto. Si las dos corridas dicen cosas distintas, busca en tu borrador el fragmento que cita cada una, decide tú y anota la decisión. Si las dos corridas reconstruyen una TESIS distinta, anótalo en la primera fila. La tabla no lleva texto reescrito.
+Regla: lo que aparece en una sola corrida no es un hallazgo del modelo hasta que tú lo confirmes en el texto. Si las dos corridas dicen cosas distintas, busca en tu borrador el fragmento que cita cada una, decide tú y anota la decisión. Que las dos corridas digan «no» no prueba que no haya falla. Si las dos corridas reconstruyen una TESIS distinta, anótalo en la primera fila. La tabla no lleva texto reescrito.
 
 ## Cierre
 

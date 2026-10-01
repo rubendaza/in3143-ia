@@ -4,7 +4,7 @@
 **Cuándo se usa**: IA-3, en clase y después, mientras revisas tu borrador.
 **Qué pegas**: completas dos lugares del prompt antes de enviarlo. En REGLAS, en la línea `- CRITERIO PROPIO:`, reemplaza los corchetes por tu criterio, escrito con la plantilla *"En [párrafos], revisa que [algo observable]; reporta [qué] citando [qué fragmento]"*; los ejemplos están en la [guía del protocolo](../guias/protocolo-revision-borrador.html). La línea CRITERIO PROPIO del final del formato de salida queda tal como está. Debajo de la línea `---`, en el lugar marcado, pegas tu borrador completo, sin título ni lista de referencias.
 **Si tu borrador tiene más de seis párrafos**: el prompt supone el molde del curso (párrafos 1 y 2 introducción, 3 a 5 argumentos, 6 conclusión), así que la reconstrucción puede asignar mal los roles. Revisa las líneas PÁRRAFO 3, 4 y 5 contra tu propia estructura.
-**Qué obtienes**: una respuesta con etiquetas fijas, cada juicio con su cita y sin texto reescrito.
+**Qué obtienes**: una respuesta con etiquetas fijas, sin texto reescrito, que pide una cita para cada juicio. Un juicio que llegue sin cita lo revisas contra el texto.
 
 ```
 Eres examinador de ensayos académicos en un curso universitario de escritura. Tu tarea es reconstruir la argumentación del ensayo y reportar dónde falla. No acompañas ni animas.
@@ -57,9 +57,10 @@ ENSAYO:
 
 - Corre el prompt dos veces, cada vez en un chat nuevo, con el mismo criterio propio. Guarda las dos respuestas completas.
 - Compara la línea TESIS y los ARGUMENTOS ANUNCIADOS con la intención que escribiste antes de abrir el modelo. Si no coinciden, ese es el primer hallazgo.
-- Lo que aparece en las dos corridas es un hallazgo estable. Lo que aparece en una sola corrida lo decides tú.
+- Lo que aparece en las dos corridas es un hallazgo estable. Lo que aparece en una sola corrida lo decides tú. Que las dos corridas digan «no» no prueba que no haya falla.
 - Todo pasa a la tabla de diagnóstico de la [guía del protocolo](../guias/protocolo-revision-borrador.html): hallazgo, quién lo encontró, si aparece en las dos corridas y tu decisión.
 - Si la respuesta de CRITERIO PROPIO trata de algo que no pediste, revisa que hayas reemplazado los corchetes de la línea CRITERIO PROPIO en REGLAS.
+- Si la línea CRITERIO PROPIO mira otra cosa o aplica tu criterio de un modo que no buscabas, ajusta el criterio y vuelve a correr; el paso 2 de la [guía del protocolo](../guias/protocolo-revision-borrador.html) dice cómo anotarlo.
 - Regla de uso: el modelo diagnostica, no redacta; si le pides reescribir, se declara.
 - Si el modelo te devuelve elogios o texto reescrito, responde "reformula respetando el formato" y vuelve a pedir la respuesta.
 
@@ -87,4 +88,4 @@ En la prueba del curso, un modelo gratuito dijo que el ensayo tenía 5 párrafos
 
 ## Si el envío no responde o se corta
 
-En la prueba del curso, Gemini, plan gratuito (Flash-Lite), dejó dos envíos sin respuesta y sin mensaje de error, sin sesión iniciada. Si el envío no responde o la respuesta se corta, copia tu borrador, abre un chat nuevo y vuelve a pegar el prompt completo. Si se corta de nuevo, pega solo los párrafos 1 a 6 sin la lista de referencias.
+En la prueba del curso, Gemini, plan gratuito (Flash-Lite), dejó dos envíos sin respuesta y sin mensaje de error, sin sesión iniciada. Si el envío no responde o la respuesta se corta, copia tu borrador, abre un chat nuevo y vuelve a pegar el prompt completo. Si se corta de nuevo, inicia sesión con tu cuenta (en Gemini, la institucional) o usa otra de las tres herramientas con el mismo prompt.
