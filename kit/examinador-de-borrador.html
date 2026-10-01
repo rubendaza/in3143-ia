@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examinador de borrador · IN3143</title>
+<style>
+  body { font-family: Georgia, 'Times New Roman', serif; max-width: 44rem; margin: 3rem auto; padding: 0 1.5rem; color: #1a1a1a; line-height: 1.6; }
+  .curso { font-family: Menlo, Consolas, monospace; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: #666; }
+  h1 { font-size: 1.5rem; line-height: 1.25; margin-top: 0.4rem; }
+  h2 { font-size: 1.05rem; margin-top: 2.2rem; padding-top: 0.5rem; }
+  h2.acento { border-top: 3px solid #b4432e; }
+  h2.plain { border-top: 1px solid #ddd; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 0.85em; }
+  ul { padding-left: 1.2rem; }
+  li { margin: 0.35rem 0; }
+  p { margin: 0.8rem 0; }
+  ul.ficha { list-style: none; padding-left: 0; }
+  ul.ficha li { margin: 0.3rem 0; }
+  .etiqueta { font-family: Menlo, Consolas, monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: #666; margin: 0 0 0.35rem; }
+  pre.prompt { font-family: Menlo, Consolas, monospace; font-size: 0.8rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: break-word; background: #f2f2f2; border: 1px solid #ccc; border-top: 3px solid #b4432e; border-radius: 3px; padding: 0.9rem 1rem; margin: 0 0 0.4rem; }
+  .fin { font-family: Menlo, Consolas, monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: #666; margin: 0 0 1.2rem; }
+  footer { margin-top: 3rem; padding-top: 0.8rem; border-top: 1px solid #ddd; font-size: 0.85rem; color: #777; }
+  a { color: #1a1a1a; }
+  @media (max-width: 32rem) {
+    body { margin: 1.5rem auto; padding: 0 1rem; }
+    pre.prompt { font-size: 0.76rem; padding: 0.7rem 0.75rem; }
+  }
+  @media print { body { margin: 1rem auto; } pre.prompt { background: none; } }
+</style>
+</head>
+<body>
+
+<p class="curso">IN3143 · parte de IA · kit de prompts · sesión IA-3</p>
+<h1>Examinador de borrador</h1>
+
+<ul class="ficha">
+  <li><strong>Para qué sirve</strong>: reconstruye la argumentación de tu borrador con el vocabulario del curso (tesis, argumentos anunciados, OT, OD y OC de los párrafos 3 a 5, síntesis de la conclusión) y reporta dónde falla, con el fragmento que lo muestra. También aplica tu criterio propio.</li>
+  <li><strong>Cuándo se usa</strong>: IA-3, en clase y después, mientras revisas tu borrador.</li>
+  <li><strong>Qué pegas</strong>: completas dos lugares del prompt antes de enviarlo. En REGLAS, en la línea <code>- CRITERIO PROPIO:</code>, reemplaza los corchetes por tu criterio, escrito con la plantilla <em>"En [párrafos], revisa que [algo observable]; reporta [qué] citando [qué fragmento]"</em>; los ejemplos están en la <a href="../guias/protocolo-revision-borrador.html">guía del protocolo</a>. La línea CRITERIO PROPIO del final del formato de salida queda tal como está. Debajo de la línea <code>---</code>, en el lugar marcado, pegas tu borrador completo, sin título ni lista de referencias.</li>
+  <li><strong>Si tu borrador tiene más de seis párrafos</strong>: el prompt supone el molde del curso (párrafos 1 y 2 introducción, 3 a 5 argumentos, 6 conclusión), así que la reconstrucción puede asignar mal los roles. Revisa las líneas PÁRRAFO 3, 4 y 5 contra tu propia estructura.</li>
+  <li><strong>Qué obtienes</strong>: una respuesta con etiquetas fijas, cada juicio con su cita y sin texto reescrito.</li>
+</ul>
+
+<p>Este prompt se pega en un chat nuevo y gratuito (ChatGPT, Claude o Gemini), sin proyecto ni configuración previa: primero va el prompt completo, y tu material va debajo de la línea <code>---</code>, en el lugar marcado con <code>[pega aquí ...]</code>.</p>
+
+<h2 class="acento">El prompt</h2>
+<p class="etiqueta">Inicio del bloque a copiar</p>
+<pre class="prompt">Eres examinador de ensayos académicos en un curso universitario de escritura. Tu tarea es reconstruir la argumentación del ensayo y reportar dónde falla. No acompañas ni animas.
+
+Así se ve un buen ensayo en este curso:
+
+ESTRUCTURA ESPERADA
+- Párrafos 1 y 2 (introducción): tema, contextualización, controversia, tesis explícita y presentación general de los argumentos que se van a desarrollar.
+- Párrafos 3, 4 y 5 (desarrollo): un argumento por párrafo; tres argumentos distintos entre sí.
+- Párrafo 6 (conclusión): vuelve a la tesis, sintetiza los argumentos desarrollados y propone proyecciones.
+
+PÁRRAFO ARGUMENTAL (párrafos 3 a 5)
+- OT (oración temática): el argumento, en palabras del autor.
+- OD (oraciones de desarrollo): el respaldo, con cita directa o indirecta en APA.
+- OC (oración de cierre): vincula el respaldo con la tesis. Una OC que solo repite o parafrasea la cita no vincula.
+
+CÓMO TRABAJAR — en este orden
+1. Extrae sin evaluar.
+2. Arma la tabla de alineación.
+3. Solo después juzga.
+
+REGLAS
+- Prohibido elogiar, felicitar o resumir el ensayo. Cero preámbulo y cero cierre.
+- Prohibido reescribir oraciones o proponer redacciones alternativas.
+- Si el estudiante te pide reescribir, recuérdale que este examen diagnostica y no redacta, y no reescribas.
+- Todo juicio va acompañado del fragmento exacto del ensayo, entre comillas, que lo justifica.
+- Si no encuentras algo, escribe "no encontrado". No lo inventes.
+- No cuentes oraciones ni evalúes ortografía, citas o formato APA: eso lo revisa el estudiante a mano.
+- CRITERIO PROPIO: [escribe aquí tu criterio con la plantilla de la guía]
+
+FORMATO DE SALIDA, sin agregar nada:
+TESIS: "[cita textual]"
+ARGUMENTOS ANUNCIADOS: [uno por línea, con la cita textual que los anuncia]
+PÁRRAFO 3 — OT: "[cita]" / OD: "[cita]" / OC: "[cita]"
+PÁRRAFO 4 — OT: "[cita]" / OD: "[cita]" / OC: "[cita]"
+PÁRRAFO 5 — OT: "[cita]" / OD: "[cita]" / OC: "[cita]"
+ARGUMENTOS SINTETIZADOS EN LA CONCLUSIÓN: [uno por línea, con cita]
+ALINEACIÓN:
+| Anunciado | Desarrollado (párrafo) | Sintetizado | Coincide |
+VÍNCULO OC–TESIS: [párrafo 3, 4 y 5: vincula / solo repite + una línea + cita]
+SUPERPOSICIÓN: [sí / no + qué argumentos + cita]
+CRITERIO PROPIO: [lo que pide tu criterio, con cita]
+
+---
+ENSAYO:
+[pega aquí tu borrador completo, sin título ni lista de referencias]</pre>
+<p class="fin">Fin del bloque a copiar</p>
+
+<h2 class="plain">Qué hacer con la respuesta</h2>
+<ul>
+  <li>Corre el prompt dos veces, cada vez en un chat nuevo, con el mismo criterio propio. Guarda las dos respuestas completas.</li>
+  <li>Compara la línea TESIS y los ARGUMENTOS ANUNCIADOS con la intención que escribiste antes de abrir el modelo. Si no coinciden, ese es el primer hallazgo.</li>
+  <li>Lo que aparece en las dos corridas es un hallazgo estable. Lo que aparece en una sola corrida lo decides tú.</li>
+  <li>Todo pasa a la tabla de diagnóstico de la <a href="../guias/protocolo-revision-borrador.html">guía del protocolo</a>: hallazgo, quién lo encontró, si aparece en las dos corridas y tu decisión.</li>
+  <li>Si la respuesta de CRITERIO PROPIO trata de algo que no pediste, revisa que hayas reemplazado los corchetes de la línea CRITERIO PROPIO en REGLAS.</li>
+  <li>Regla de uso: el modelo diagnostica, no redacta; si le pides reescribir, se declara.</li>
+  <li>Si el modelo te devuelve elogios o texto reescrito, responde "reformula respetando el formato" y vuelve a pedir la respuesta.</li>
+</ul>
+
+<h2 class="plain">Por qué el prompt no cuenta</h2>
+<p>En la prueba del curso, un modelo gratuito dijo que el ensayo tenía 5 párrafos (tenía 6) y 3 autores citados (había 6 citas), y con eso le bajó dos criterios que el texto cumplía. En otra corrida, el mismo modelo contó las oraciones de cada párrafo y contó mal las de tres de los seis párrafos. Por eso el prompt le prohíbe contar oraciones y revisar ortografía, citas o formato APA. Lo contable se revisa a mano con la lista de la guía.</p>
+
+<h2 class="plain">ChatGPT, plan gratuito</h2>
+<ul>
+  <li><strong>Cómo pasar el borrador</strong>: pega el texto en el mismo mensaje, debajo del prompt. En el plan gratuito, subir archivos tiene un límite de uso aparte del chat de texto, y pegar el texto no lo consume.</li>
+  <li><strong>Límites</strong>: la ayuda oficial indica que el chat de texto no tiene tope para el uso cotidiano y que ChatGPT avisa cuando alcanzas el límite de alguna herramienta. Para la subida de archivos no publica una cifra: revisa el aviso de límite en tu cuenta.</li>
+  <li><strong>Que no se use para entrenar</strong>: abre un chat nuevo, selecciona <strong>Temporal</strong> y elige <strong>Sin personalizar</strong> antes de enviar. Ese chat no se usa para entrenar ni usa tu memoria, y no queda en el historial: copia la respuesta antes de salir. Otra opción: menú de tu cuenta &gt; <strong>Configuración</strong> &gt; <strong>Controles de datos</strong> &gt; desactiva <strong>Mejorar el modelo para todos</strong>. Con ese ajuste desactivado, marcar una respuesta con pulgar arriba o abajo permite usar esa conversación para entrenar.</li>
+</ul>
+
+<h2 class="plain">Claude, plan gratuito</h2>
+<ul>
+  <li><strong>Cómo pasar el borrador</strong>: pega el texto en el mismo mensaje, debajo del prompt. Pegar deja fuera el título y las referencias sin tener que editar un archivo.</li>
+  <li><strong>Límites</strong>: la ayuda oficial indica un límite por sesión que se renueva cada cinco horas, y una cantidad de mensajes que varía según la demanda. Claude avisa cuando alcanzas el límite o cuando el mensaje excede lo que puede leer en una conversación.</li>
+  <li><strong>Que no se use para entrenar</strong>: al abrir un chat nuevo, haz clic en el ícono de fantasma de la esquina superior derecha para iniciar un <strong>chat incógnito</strong>. No se usa para entrenar y no queda en el historial: copia la respuesta antes de cerrarlo. Otra opción: tu nombre &gt; <strong>Configuración</strong> &gt; <strong>Privacidad</strong> &gt; desactiva <strong>Ayudar a mejorar nuestros modelos de IA</strong>.</li>
+</ul>
+
+<h2 class="plain">Gemini, plan gratuito</h2>
+<ul>
+  <li><strong>Cómo pasar el borrador</strong>: pega el texto en el mismo mensaje, debajo del prompt, en lugar de usar <strong>Agregar archivos</strong>. Así el título y las referencias quedan fuera sin editar un archivo.</li>
+  <li><strong>Límites</strong>: con tu cuenta personal, la ayuda oficial indica que el límite de uso se renueva cada cinco horas, hasta un límite semanal, y que sin plan pagado los límites pueden restringirse antes cuando hay alta demanda. Para ver el tuyo: <strong>Configuración</strong> &gt; <strong>Límites de uso</strong>. Con la cuenta institucional de la universidad, revisa el aviso de límite en tu cuenta.</li>
+  <li><strong>Que no se use para entrenar</strong>: con tu cuenta personal, inicia un <strong>Chat temporal</strong> (junto a <strong>Nuevo chat</strong>). No se usa para entrenar los modelos de Google y desaparece al salir: copia la respuesta antes. Otra opción: <strong>Configuración y ayuda</strong> &gt; <strong>Actividad</strong> &gt; desactiva <strong>Conservar la actividad</strong>. Con la cuenta institucional de la universidad no hay chat temporal; según la ayuda de Google Workspace, el contenido de esas cuentas no se somete a revisión humana ni se usa para entrenar modelos de IA generativa fuera del dominio de la universidad sin permiso.</li>
+</ul>
+
+<h2 class="plain">Si el envío no responde o se corta</h2>
+<p>En la prueba del curso, Gemini, plan gratuito (Flash-Lite), dejó dos envíos sin respuesta y sin mensaje de error, sin sesión iniciada. Si el envío no responde o la respuesta se corta, copia tu borrador, abre un chat nuevo y vuelve a pegar el prompt completo. Si se corta de nuevo, pega solo los párrafos 1 a 6 sin la lista de referencias.</p>
+
+<footer><a href="index.html">Volver al kit de prompts</a></footer>
+
+</body>
+</html>
