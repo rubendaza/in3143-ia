@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión del borrador: protocolo de la semana · IN3143</title>
+<style>
+  body { font-family: Georgia, 'Times New Roman', serif; max-width: 44rem; margin: 3rem auto; padding: 0 1.5rem; color: #1a1a1a; line-height: 1.6; }
+  .curso { font-family: Menlo, Consolas, monospace; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: #666; }
+  h1 { font-size: 1.5rem; line-height: 1.25; margin-top: 0.4rem; }
+  .sub { color: #555; margin-top: 0.3rem; }
+  h2 { font-size: 1.05rem; margin-top: 2.4rem; padding-top: 0.5rem; border-top: 3px solid #b4432e; scroll-margin-top: 1rem; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 0.85em; overflow-wrap: break-word; }
+  ul { padding-left: 1.2rem; }
+  ol { padding-left: 1.4rem; }
+  li { margin: 0.35rem 0; }
+  p { margin: 0.8rem 0; }
+  p.datos { margin: 0.3rem 0; }
+
+  /* Lista contable con casillas */
+  ul.casillas { list-style: none; padding-left: 0; }
+  ul.casillas li { display: flex; gap: 0.6rem; align-items: baseline; }
+  ul.casillas input { flex: none; margin: 0; transform: translateY(0.1rem); }
+
+  /* Plantilla del criterio */
+  .plantilla { font-family: Menlo, Consolas, monospace; font-size: 0.85rem; line-height: 1.5; background: #f2f2f2; border: 1px solid #ccc; border-top: 3px solid #b4432e; border-radius: 3px; padding: 0.7rem 1rem; margin: 0.8rem 0; overflow-wrap: break-word; }
+
+  /* Tabla de diagnóstico */
+  .tabla { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+  th, td { border: 1px solid #ccc; padding: 0.4rem 0.5rem; vertical-align: top; text-align: left; overflow-wrap: break-word; }
+  th { background: #f2f2f2; font-size: 0.8rem; }
+  tr.propia td { border-top: 3px solid #b4432e; border-bottom: 3px solid #b4432e; font-weight: normal; }
+  tr.ej td { color: #555; font-size: 0.95em; }
+
+  footer { margin-top: 3rem; padding-top: 0.8rem; border-top: 1px solid #ddd; font-size: 0.85rem; color: #777; }
+  a { color: #1a1a1a; }
+
+  @media (max-width: 32rem) {
+    body { margin: 1.5rem auto; padding: 0 1rem; }
+    .plantilla { font-size: 0.76rem; padding: 0.6rem 0.75rem; }
+    table { font-size: 0.76rem; }
+    th, td { padding: 0.3rem 0.35rem; }
+  }
+  @media print {
+    body { margin: 0 auto; max-width: 48rem; padding: 0 0.5rem; font-size: 9.5pt; line-height: 1.35; }
+    h1 { font-size: 1.3rem; margin: 0.2rem 0; }
+    h2 { margin-top: 0.9rem; padding-top: 0.3rem; }
+    p { margin: 0.35rem 0; }
+    p.datos { margin: 0.1rem 0; }
+    li { margin: 0.15rem 0; }
+    .plantilla { background: none; padding: 0.4rem 0.7rem; margin: 0.4rem 0; }
+    .tabla { margin: 0.5rem 0; }
+    table { font-size: 0.72rem; }
+    th, td { padding: 0.25rem 0.4rem; }
+    th { background: none; }
+    tr { break-inside: avoid; }
+    footer { display: none; }
+  }
+  @page { margin: 1.2cm; }
+</style>
+</head>
+<body>
+
+<p class="curso">IN3143 · parte de IA · IA-3</p>
+<h1>Revisión del borrador: protocolo de la semana</h1>
+<p class="sub">IN3143 Escritura académica para las ingenierías y las ciencias, 2026-2. Parte de IA, sesión IA-3.</p>
+
+<p class="datos"><strong>Para qué sirve</strong>: revisar tu borrador con el modelo como examinador y tú como quien decide.</p>
+<p class="datos"><strong>Cuánto toma</strong>: unos 60 a 75 minutos.</p>
+<p class="datos"><strong>Qué necesitas</strong>: tu borrador, el <a href="../kit/examinador-de-borrador.html">Examinador de borrador</a> del kit y esta guía.</p>
+
+<p>La clase de IA-3 está grabada; esta guía alcanza para hacerlo completo sin haberla visto.</p>
+
+<p>Competencia de la sesión (Description: especificar el encargo: criterios para dirigir y auditar): describirle a un modelo qué es un buen ensayo para este curso, a partir de la rúbrica, y ajustar esa descripción cuando la respuesta no sirve. La descripción es un lente: el modelo aplica lo que le describes y no mira lo que no le describes.</p>
+
+<h2 id="paso-0">Paso 0. Describe tu intención antes de abrir el modelo</h2>
+
+<p>Escribe tu tesis y tus tres argumentos en 3 a 4 líneas, con tus palabras y sin mirar el borrador, en un documento o en papel. Es el patrón contra el que vas a comparar lo que el modelo reconstruye, y va en la primera fila de la tabla del paso 3. En la clase en vivo, va además en tu fila de la planilla de sesión.</p>
+
+<h2 id="paso-1">Paso 1. Lista contable, a mano</h2>
+
+<ul class="casillas">
+  <li><input type="checkbox" id="c1"><label for="c1">Al menos seis párrafos (en el molde del curso: 1 y 2 introducción, 3 a 5 un argumento cada uno, 6 conclusión).</label></li>
+  <li><input type="checkbox" id="c2"><label for="c2">Cada párrafo tiene al menos 3 oraciones: temática, desarrollo y cierre (contar los puntos seguidos).</label></li>
+  <li><input type="checkbox" id="c3"><label for="c3">Al menos 6 citas en el texto, directas o indirectas, en APA, y una lista de 4 referencias en APA.</label></li>
+  <li><input type="checkbox" id="c4"><label for="c4">Primera persona: Ctrl+F (Cmd+F en Mac) con "yo", "mi ", "creo", "nosotros", "podemos", "debemos", "nuestro". Cada aparición se reescribe con "se", pasiva o nominalización.</label></li>
+  <li><input type="checkbox" id="c5"><label for="c5">Ortografía: corrector del procesador, revisando cada subrayado.</label></li>
+</ul>
+
+<p>Todos los mínimos son los de la rúbrica del ensayo. Lo que encuentres aquí va a la tabla del paso 3.</p>
+
+<p>Por qué a mano: en la prueba del curso, Gemini, plan gratuito (Flash-Lite), contó 5 párrafos donde había 6 y 3 autores citados donde había 6 citas, y presentó "podemos sostener" como ejemplo de estilo impersonal. En otra corrida, el mismo modelo contó las oraciones de cada párrafo y se equivocó en tres de los seis. Un modelo que cuenta mal baja un criterio que el texto cumple. Por eso el examinador del kit tiene prohibido contar oraciones y revisar ortografía, citas o formato APA.</p>
+
+<h2 id="paso-2">Paso 2. Examinador de borrador y criterio propio, dos corridas</h2>
+
+<p><strong>Plantilla del criterio propio</strong>:</p>
+<p class="plantilla"><em>"En [párrafos], revisa que [algo observable]; reporta [qué] citando [qué fragmento]."</em></p>
+
+<ul>
+  <li><strong>Ejemplo que dirige</strong>: "En los párrafos 3 a 5, revisa que la primera oración retome con un conector la idea del párrafo anterior; reporta sí o no por párrafo citando esa oración."</li>
+  <li><strong>Ejemplo que no dirige</strong>: "Revisa que mis argumentos sean sólidos y convincentes." No dice dónde mirar ni qué cuenta como sólido, así que el modelo aplica su propia idea de solidez.</li>
+  <li><strong>Ejemplo intermedio</strong>: "Revisa la coherencia del párrafo 4." Le falta lo observable y qué citar.</li>
+</ul>
+
+<p>Con la lista del paso 1 ya hecha, elige un criterio sobre algo que sospechas que falla en tu borrador y que la lista contable no cubre. Un candidato natural es el criterio Redacción de la rúbrica (progresión temática, conectores), que el examinador no revisa.</p>
+
+<ol>
+  <li>Abre el <a href="../kit/examinador-de-borrador.html">Examinador de borrador</a> y copia todo el bloque del prompt en un chat nuevo. En la línea que empieza con "- CRITERIO PROPIO:", dentro de REGLAS, reemplaza el texto entre corchetes por tu criterio. La línea CRITERIO PROPIO del formato de salida, al final, se deja como está.</li>
+  <li>En el mismo mensaje, pega tu borrador completo, sin título ni lista de referencias, debajo de la línea <code>---</code>, en lugar de "[pega aquí tu borrador completo, sin título ni lista de referencias]".</li>
+  <li>Corre el prompt una segunda vez en otro chat nuevo, con el mismo criterio y el mismo borrador. Guarda las dos respuestas completas.</li>
+  <li>Si el envío no responde o se corta, copia tu borrador, abre un chat nuevo y vuelve a pegar el prompt completo; el kit trae un recuadro por herramienta. Si se corta de nuevo, pega solo los párrafos 1 a 6 sin la lista de referencias.</li>
+  <li>Si el modelo devuelve elogios o texto reescrito, responde "reformula respetando el formato". Si te ofrece reescribir un párrafo, no aceptas la oferta y sigues con el diagnóstico; si de todos modos le pides reescribir, ese uso se declara en la Declaración 2.</li>
+</ol>
+
+<h2 id="paso-3">Paso 3. Tabla de diagnóstico</h2>
+
+<p>Los dos ejemplos son ficticios y corresponden a un ensayo sobre riego automatizado en agricultura. En tu copia, borra las filas de ejemplo. Además de la primera fila, la tabla recibe lo que encontraste en la lista del paso 1 (quién lo encontró: yo) y lo que reportó el modelo.</p>
+
+<div class="tabla">
+<table>
+<thead>
+<tr><th>Hallazgo</th><th>Quién lo encontró (yo / modelo / ambos)</th><th>¿Aparece en las dos corridas?</th><th>Decisión (atiendo / no atiendo, y por qué)</th></tr>
+</thead>
+<tbody>
+<tr class="propia"><td><strong>Tu primera fila (obligatoria):</strong> mi intención del paso 0 frente a TESIS y ARGUMENTOS ANUNCIADOS de cada corrida.</td><td>(completas tú)</td><td>(completas tú)</td><td>(completas tú: atiendo / no atiendo, y por qué)</td></tr>
+<tr class="ej"><td>Ejemplo ficticio: en el párrafo 4, la oración de cierre repite la cita de Pérez (2022) sobre ahorro de agua y no menciona la tesis.</td><td>Ambos</td><td>Sí</td><td>Atiendo: la oración no vincula el respaldo con la tesis; reviso ese párrafo.</td></tr>
+<tr class="ej"><td>Ejemplo ficticio: los párrafos 3 y 5 se superponen, ambos tratan del costo de los sensores.</td><td>Modelo</td><td>No, solo en la corrida 2</td><td>No atiendo: en el párrafo 3 el costo es de instalación y en el 5 de mantención, y mi tesis los separa.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Regla: lo que aparece en una sola corrida no es un hallazgo del modelo hasta que tú lo confirmes en el texto. Si las dos corridas dicen cosas distintas, busca en tu borrador el fragmento que cita cada una, decide tú y anota la decisión. Si las dos corridas reconstruyen una TESIS distinta, anótalo en la primera fila. La tabla no lleva texto reescrito.</p>
+
+<h2 id="cierre">Cierre</h2>
+
+<p>El modelo diagnostica, no redacta; si le pides reescribir, se declara.</p>
+
+<p>Guarda el prompt con tu criterio, las dos respuestas completas y la tabla: los usas en la Declaración 2, que tiene el mismo formato de la Declaración 1 (<a href="../plantillas/declaracion-uso-ia.html">plantilla</a>).</p>
+
+<footer><a href="../index.html">Volver a la portada</a></footer>
+
+</body>
+</html>
