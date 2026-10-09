@@ -31,6 +31,17 @@
   table.count td:first-child, table.count th:first-child { text-align: left; font-family: var(--sans); }
   table.count th { padding-bottom: calc(var(--u) * 8); }
   .miss { font-weight: 700; text-decoration: underline; text-underline-offset: 0.18em; }
+  .concepto {
+    margin-top: calc(var(--u) * 20);
+    border-top: calc(var(--u) * 2) solid var(--ink);
+    padding-top: calc(var(--u) * 10);
+    font-size: calc(var(--u) * 18);
+    line-height: 1.42;
+    max-width: 62ch;
+  }
+  .concepto .tag { font-family: var(--mono); font-size: calc(var(--u) * 13); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-right: calc(var(--u) * 8); }
+  .concepto .fuente { color: var(--ink-3); }
+  .refs p { font-size: calc(var(--u) * 16); line-height: 1.45; padding-left: 2em; text-indent: -2em; margin-bottom: calc(var(--u) * 10); max-width: none; }
 </style>
 </head>
 <body>
@@ -48,18 +59,18 @@
 <section class="slide" data-block="Apertura">
   <p class="eyebrow">Hoy · competencia de la sesión</p>
   <p class="lead">Sabes describirle a un modelo qué es un buen ensayo para este curso, a partir de la rúbrica, y ajustar esa descripción cuando la respuesta no sirve.</p>
-  <p class="body" style="margin-top:calc(var(--u)*30)">La primera parte trabaja sobre un ensayo de demostración. Durante la semana, el mismo procedimiento se aplica a tu borrador.</p>
+  <p class="body" style="margin-top:calc(var(--u)*30)">En clase se trabaja sobre un ensayo de demostración. Durante la semana aplicas el mismo procedimiento a tu borrador.</p>
 </section>
 
 <!-- 3 · Mapa de la parte de IA -->
 <section class="slide" data-block="Apertura">
-  <p class="eyebrow" style="margin-bottom:calc(var(--u)*20)">Las cuatro sesiones de IA</p>
+  <p class="eyebrow" style="margin-bottom:calc(var(--u)*20)">Sesiones de IA</p>
   <table>
     <tr><th>Sesión</th><th>Qué aprendes</th><th>Cuenta para</th></tr>
     <tr><td class="mono" style="color:var(--ink-3); white-space:nowrap">IA-1 · hecha</td><td style="color:var(--ink-3)">Detectar y clasificar fallas de un texto generado<br><span class="capa">discernment</span></td><td style="color:var(--ink-3)">Declaración del borrador</td></tr>
     <tr><td class="mono" style="color:var(--ink-3); white-space:nowrap">IA-2 · hecha</td><td style="color:var(--ink-3)">Decidir qué le delegas al modelo y qué haces tú<br><span class="capa">delegation</span></td><td style="color:var(--ink-3)">Planificación · declaración 1</td></tr>
-    <tr><td class="mono" style="white-space:nowrap"><b>IA-3 · hoy</b></td><td><b>Especificar el encargo: criterios para dirigir y auditar</b><br><span class="capa" style="color:var(--ink-2)">description</span></td><td><b>Borrador · declaración 2 · 5%</b></td></tr>
-    <tr><td class="mono">IA-4</td><td>Aceptar, corregir o rechazar lo que el modelo propone<br><span class="capa" style="color:var(--ink-3)">diligence</span></td><td>Texto final · declaración 3 · 7%</td></tr>
+    <tr><td class="mono" style="white-space:nowrap"><b>IA-3 · hoy</b></td><td><b>Describirle al modelo qué revisar y cómo reportarlo</b><br><span class="capa" style="color:var(--ink-2)">description</span></td><td><b>Borrador · declaración 2</b></td></tr>
+    <tr><td class="mono">IA-4</td><td>Aceptar, corregir o rechazar lo que el modelo propone<br><span class="capa" style="color:var(--ink-3)">diligence</span></td><td>Texto final · declaración 3</td></tr>
   </table>
   <p class="small" style="margin-top:calc(var(--u)*12)">Las cuatro competencias en inglés son las 4D del marco AI Fluency (Anthropic, 2025).</p>
 </section>
@@ -67,7 +78,7 @@
 <!-- 4 · Cómo funciona la sesión -->
 <section class="slide" data-block="Apertura">
   <p class="eyebrow">Cómo funciona esta sesión</p>
-  <p class="body">La clase se graba. Todo lo evaluado se puede hacer sin haber asistido: cada instrucción de hoy está por escrito en el kit o en la guía.</p>
+  <p class="body">La clase se graba. Las instrucciones de todo lo evaluado están por escrito en el kit y en la guía.</p>
   <ul class="plain body" style="margin-top:calc(var(--u)*18); max-width:none">
     <li><b>Examinador de borrador</b> · prompt del kit<br><span class="mono" style="font-size:calc(var(--u)*19); white-space:nowrap">rubendaza.github.io/in3143-ia/kit/examinador-de-borrador.html</span></li>
     <li><b>Protocolo de la semana</b> · guía<br><span class="mono" style="font-size:calc(var(--u)*19); white-space:nowrap">rubendaza.github.io/in3143-ia/guias/protocolo-revision-borrador.html</span></li>
@@ -82,9 +93,9 @@
   <h2>Un prompt que se pega en un chat nuevo</h2>
   <ul class="plain body">
     <li>Se pega y se usa igual en Gemini, Claude y ChatGPT, también en el plan gratuito. Nadie depende de un plan pagado ni de la cuenta de otra persona.</li>
-    <li>El protocolo compara dos corridas del mismo prompt. La comparación sirve si cada corrida parte de un chat nuevo, sin la conversación de la otra.</li>
+    <li>El protocolo compara dos corridas del mismo prompt, cada una en un chat nuevo, para que una no arrastre la conversación de la otra.</li>
   </ul>
-  <p class="small" style="margin-top:calc(var(--u)*24)">En IA-2 se anunció para esta sesión un evaluador montado como Gem o GPT sobre el proyecto persistente. Ese montaje se reemplazó por el prompt del kit, que se pega y se usa igual en las tres herramientas. El protocolo de la semana no usa el proyecto persistente.</p>
+  <p class="small" style="margin-top:calc(var(--u)*24)">En IA-2 se anunció para hoy un evaluador montado como Gem o GPT. En su lugar se usa este prompt, que funciona igual en las tres herramientas. Esta semana no se usa el proyecto persistente.</p>
 </section>
 
 <!-- 6 · La rúbrica por tipo de criterio -->
@@ -98,6 +109,7 @@
     <tr><td><b>Juicio donde el modelo no aporta</b></td><td>Conclusión; estilo preciso, conciso y objetivo</td><td>Tú, con la taxonomía de IA-1</td></tr>
   </table>
   <p class="small" style="margin-top:calc(var(--u)*16)">Lo contable usa los mínimos de la rúbrica: 6 párrafos, 3 oraciones por párrafo, 6 citas en APA, 4 referencias en APA.</p>
+  <p class="concepto"><span class="tag">Concepto</span><b>Frontera irregular</b> <span class="fuente">(Dell'Acqua et al., 2023)</span>. Que una tarea sea fácil para una persona no indica que el modelo la vaya a hacer bien. Ejemplo de la prueba: un modelo gratuito contó mal los párrafos del ensayo, pero, cuando el prompt incluyó la descripción del curso, identificó bien las oraciones de cierre que no se conectan con la tesis.</p>
 </section>
 
 <!-- 7 · El ensayo de demostración -->
@@ -110,10 +122,23 @@
     <tr><td class="mono"><b>P6</b></td><td>Conclusión</td></tr>
   </table>
   <span class="url">rubendaza.github.io/in3143-ia/ensayo-demo/</span>
-  <p class="small" style="margin-top:calc(var(--u)*14)">Los párrafos están numerados al margen. Ábrelo y tenlo a la vista durante la escalera.</p>
+  <p class="small" style="margin-top:calc(var(--u)*14)">Los párrafos están numerados al margen. Tenlo abierto durante la escalera.</p>
 </section>
 
-<!-- 8 · R0, el prompt -->
+<!-- 8 · Concepto: Description en tres capas -->
+<section class="slide" data-block="Escalera">
+  <p class="eyebrow">Concepto · tres tipos de descripción</p>
+  <p class="body" style="font-size:calc(var(--u)*22)">El marco AI Fluency (Dakan y Feller, 2025) distingue tres tipos de descripción que se pueden incluir en un prompt. En la escalera de hoy se agregan uno a uno, siempre sobre el mismo ensayo.</p>
+  <table class="tight" style="margin-top:calc(var(--u)*18); font-size:calc(var(--u)*19)">
+    <tr><th style="width:18%">Tipo</th><th style="width:36%">Qué describe</th><th>En la escalera</th></tr>
+    <tr><td style="color:var(--ink-3)">Ninguno</td><td style="color:var(--ink-3)">Solo se pega la rúbrica</td><td style="color:var(--ink-3)">R0</td></tr>
+    <tr><td><b>Producto</b></td><td>El resultado esperado</td><td>R1 · la estructura del ensayo y la definición de OT, OD y OC de la Clase 7</td></tr>
+    <tr><td><b>Proceso</b></td><td>Los pasos que sigue el modelo</td><td>R3 · primero extraer las citas, después armar la tabla y al final evaluar</td></tr>
+    <tr><td><b>Desempeño</b></td><td>Cómo responde el modelo</td><td>R3 · reglas de la respuesta: no elogiar, no reescribir y citar el ensayo</td></tr>
+  </table>
+</section>
+
+<!-- 9 · R0, el prompt -->
 <section class="slide" data-block="Escalera · R0">
   <p class="eyebrow">Escalera · R0 · sin descripción</p>
   <div class="artifact prompt" style="font-size:calc(var(--u)*17); max-width:none">
@@ -134,7 +159,7 @@
 <!-- fuente: resultados-prueba.md (tabla de registro, fila R0 de cada modelo) -->
 <section class="slide" data-block="Escalera · R0">
   <p class="eyebrow">R0 · respuestas capturadas en la prueba del curso</p>
-  <p class="small">Mismo ensayo, misma rúbrica, dos modelos distintos: Gemini, plan gratuito (Flash-Lite), y GPT-5.6 Luna, el modelo del plan gratuito de ChatGPT (corrido fuera de la interfaz).</p>
+  <p class="small">Mismo ensayo y misma rúbrica en dos modelos gratuitos: <b>Flash-Lite</b>, el del plan gratuito de Gemini, y <b>GPT-5.6 Luna</b>, el del plan gratuito de ChatGPT (corrido por API, fuera de la app).</p>
   <table class="tight" style="margin-top:calc(var(--u)*16)">
     <tr><th style="width:52%"></th><th>Flash-Lite</th><th>Luna</th></tr>
     <tr><td>La tesis anuncia la convivencia; el párrafo 5 no la desarrolla</td><td>La encontró</td><td>La encontró</td></tr>
@@ -178,28 +203,29 @@
     <p>«En otras palabras, según Beland y Murphy (2016), los colegios que prohibieron los celulares mostraron mejores puntajes, sobre todo entre los estudiantes con resultados más bajos.»</p>
   </div>
   <div class="artifact reply" style="margin-top:calc(var(--u)*14); border-left-color:var(--ink-3); padding:calc(var(--u)*16) calc(var(--u)*24)">
-    <p class="src">GPT-5.6 Luna, el modelo del plan gratuito de ChatGPT (corrido fuera de la interfaz) · R1</p>
+    <p class="src">Luna · R1</p>
     <p>«El párrafo termina repitiendo el resultado de la cita. La relación con la tesis se entiende, pero la OC no desarrolla de manera explícita esa relación.»</p>
   </div>
   <p class="body" style="margin-top:calc(var(--u)*18); font-size:calc(var(--u)*21)">En R0, ninguno de los dos modelos marcó esa oración. En la prueba, la OC que repite la cita aparece en 7 de las 8 corridas que llevan la descripción del curso.</p>
-  <p class="small" style="margin-top:calc(var(--u)*10)">La octava es Gemini, plan gratuito (Flash-Lite), en R1: dice que el párrafo «roza la advertencia del curso».</p>
+  <p class="small" style="margin-top:calc(var(--u)*10)">La octava es Flash-Lite en R1, que dice que el párrafo «roza la advertencia del curso».</p>
 </section>
 
 <!-- 12 · La descripción es un lente -->
-<section class="slide" data-block="Escalera · lente">
-  <p class="eyebrow">Lo que muestra la escalera hasta aquí</p>
-  <p class="statement">La descripción es un lente: el modelo aplica lo que le describes y no mira lo que no le describes.</p>
-  <p class="body" style="margin-top:calc(var(--u)*30)">El argumento anunciado que no se desarrolla ya estaba en R0, sin descripción. La OC que repite la cita apareció cuando el prompt dijo qué es una OC en este curso. La rúbrica nombra la OC sin definirla.</p>
+<section class="slide" data-block="Escalera · R1">
+  <p class="eyebrow">R0 y R1, comparados</p>
+  <p class="statement">La OC que repite la cita apareció recién cuando el prompt definió qué es una OC.</p>
+  <p class="body" style="margin-top:calc(var(--u)*30)">El argumento anunciado que no se desarrolla lo encontraron los dos modelos ya en R0, sin descripción. La rúbrica nombra la OC pero no la define; R1 agrega la definición del curso, y desde ahí el modelo revisa cada OC contra ella.</p>
+  <p class="concepto"><span class="tag">Concepto</span><b>Conocimiento tácito</b> <span class="fuente">(Sadler, 1989)</span>. Parte de lo que define un buen trabajo no está escrito en la rúbrica, porque profesores y estudiantes ya lo comparten. La rúbrica menciona la OC, pero su definición está en la Clase 7. El modelo no tiene esa información y hay que incluirla en el prompt. Al escribir tu criterio propio haces lo mismo: pones por escrito qué esperas encontrar en el texto <span class="fuente">(Carless y Boud, 2018)</span>.</p>
 </section>
 
 <!-- 13 · R3, prompt anotado -->
 <section class="slide" data-block="Escalera · R3">
-  <p class="eyebrow">Escalera · R3 · el prompt del kit, anotado</p>
+  <p class="eyebrow">Escalera · R3 · el prompt del kit, por tipo de descripción</p>
   <table class="tight" style="font-size:calc(var(--u)*17)">
     <tr><td style="width:24%"><b>Rol</b></td><td class="mono" style="font-size:calc(var(--u)*16)">«Eres examinador de ensayos académicos en un curso universitario de escritura. […] No acompañas ni animas.»</td></tr>
     <tr><td><b>Producto</b><br><span class="small">Clase 7</span></td><td class="mono" style="font-size:calc(var(--u)*16)">los bloques de producto de R1 (ESTRUCTURA ESPERADA y PÁRRAFO ARGUMENTAL)</td></tr>
     <tr><td><b>Proceso</b></td><td class="mono" style="font-size:calc(var(--u)*16)">«1. Extrae sin evaluar. 2. Arma la tabla de alineación. 3. Solo después juzga.»</td></tr>
-    <tr><td><b>Reglas de desempeño</b></td><td class="mono" style="font-size:calc(var(--u)*16)">«Prohibido elogiar […]» · «Prohibido reescribir oraciones […]» · «Si el estudiante te pide reescribir, recuérdale que este examen diagnostica y no redacta […]» · «Todo juicio va acompañado del fragmento exacto del ensayo […]» · «No cuentes oraciones ni evalúes ortografía, citas o formato APA […]» · «CRITERIO PROPIO: […]»</td></tr>
+    <tr><td><b>Desempeño</b></td><td class="mono" style="font-size:calc(var(--u)*16)">«Prohibido elogiar […]» · «Prohibido reescribir oraciones […]» · «Si el estudiante te pide reescribir, recuérdale que este examen diagnostica y no redacta […]» · «Todo juicio va acompañado del fragmento exacto del ensayo […]» · «No cuentes oraciones ni evalúes ortografía, citas o formato APA […]» · «CRITERIO PROPIO: […]»</td></tr>
     <tr><td><b>Formato</b></td><td class="mono" style="font-size:calc(var(--u)*16)">TESIS · ARGUMENTOS ANUNCIADOS · PÁRRAFO 3 a 5 (OT / OD / OC) · ARGUMENTOS SINTETIZADOS · ALINEACIÓN · VÍNCULO OC–TESIS · SUPERPOSICIÓN · CRITERIO PROPIO</td></tr>
   </table>
   <div class="chat" style="margin-top:calc(var(--u)*18)"><b>Chat de Zoom:</b> ¿qué cambia en la respuesta respecto de R1?</div>
@@ -217,21 +243,21 @@
     <li>Las etiquetas llegan en el orden del formato.</li>
     <li>La línea CRITERIO PROPIO responde párrafo por párrafo.</li>
   </ul>
-  <p class="small" style="margin-top:calc(var(--u)*8)">Si la herramienta no responde, la lámina siguiente trae una respuesta R3 capturada en la prueba.</p>
+  <p class="concepto" style="font-size:calc(var(--u)*17)"><span class="tag">Concepto</span><b>Complacencia</b> (<i>sycophancy</i>) <span class="fuente">(Sharma et al., 2023)</span>. Tendencia de los modelos a estar de acuerdo con el usuario y a elogiar su trabajo. Por esa razón el prompt prohíbe elogiar y pide una cita del ensayo para cada juicio.</p>
 </section>
 
 <!-- 15 · R3 capturado (respaldo) -->
 <!-- fuente: respuestas/gemini-R3.md (extracto textual: TESIS, fila 3 de ALINEACIÓN, VÍNCULO OC–TESIS del párrafo 4, SUPERPOSICIÓN) -->
 <section class="slide" data-block="Escalera · R3">
   <p class="eyebrow">R3 · respuesta capturada en la prueba del curso</p>
-  <p class="small">Gemini, plan gratuito (Flash-Lite) · prompt R3 de la prueba, sin las líneas que agregó el kit · extracto</p>
+  <p class="small">Flash-Lite · R3, versión de prueba del prompt · extracto</p>
   <div class="artifact reply" style="margin-top:calc(var(--u)*14); font-size:calc(var(--u)*15); line-height:1.5; border-left-color:var(--ink-3)">
     <p>TESIS: "podemos sostener que la restricción del celular durante la jornada escolar se justifica, porque protege la atención, mejora el rendimiento académico y favorece la convivencia entre estudiantes."</p>
     <p>ALINEACIÓN: […] | su impacto en la convivencia escolar | Párrafo 5 | […] | No (El párrafo 5 desarrolla las condiciones de implementación de la restricción y no la convivencia escolar) |</p>
     <p>VÍNCULO OC–TESIS: […]<br>* Párrafo 4: solo repite / "En otras palabras, según Beland y Murphy (2016), los colegios que prohibieron los celulares mostraron mejores puntajes, sobre todo entre los estudiantes con resultados más bajos."<br>[…]</p>
     <p>SUPERPOSICIÓN: no</p>
   </div>
-  <p class="small" style="margin-top:calc(var(--u)*16)">Sin elogios ni ofertas de reescritura, en las etiquetas del formato. La línea SUPERPOSICIÓN llega sin la cita que pide el formato: esa se revisa contra el texto.</p>
+  <p class="small" style="margin-top:calc(var(--u)*16)">No hay elogios ni ofertas de reescritura, y las etiquetas siguen el formato. La línea SUPERPOSICIÓN no trae la cita que pide el formato, así que esa respuesta se revisa contra el texto.</p>
 </section>
 
 <!-- 16 · Dos corridas, mismo prompt -->
@@ -241,7 +267,7 @@
 <!-- fuente: resultados-prueba.md (F1 y F3 estables en las 4 corridas R3) -->
 <section class="slide" data-block="Escalera · R3">
   <p class="eyebrow">R3 · dos corridas, mismo prompt, mismo ensayo</p>
-  <p class="small">GPT-5.6 Luna, el modelo del plan gratuito de ChatGPT (corrido fuera de la interfaz), cada corrida por separado, sin historial:</p>
+  <p class="small">Luna, dos corridas separadas, sin historial compartido:</p>
   <div class="cols two" style="gap:calc(var(--u)*24); margin-top:calc(var(--u)*12)">
     <div class="artifact reply" style="font-size:calc(var(--u)*15); line-height:1.5; border-left-color:var(--ink-3); padding:calc(var(--u)*16) calc(var(--u)*20)">
       <p class="src">corrida 1 · R3</p>
@@ -252,11 +278,9 @@
       <p>SUPERPOSICIÓN: sí — atención y rendimiento académico se relacionan con la distracción y la concentración; "Esto ocurre porque el teléfono distrae a los estudiantes durante las clases y les impide concentrarse en las explicaciones del profesor."</p>
     </div>
   </div>
-  <p class="body" style="margin-top:calc(var(--u)*20); font-size:calc(var(--u)*22)"><b>Lo que aparece en una sola corrida lo decides tú:</b> busca en el texto el fragmento que cita la corrida y resuelve.</p>
-  <ul class="plain small" style="margin-top:calc(var(--u)*8)">
-    <li>El argumento no desarrollado y la OC que repite la cita salieron en las cuatro corridas R3 de la prueba, dos por modelo.</li>
-    <li>Gemini, plan gratuito (Flash-Lite), respondió «no» en sus dos corridas. El ensayo tiene esa superposición puesta a propósito: sus dos corridas coinciden entre sí y no la marcan.</li>
-  </ul>
+  <p class="body" style="margin-top:calc(var(--u)*20); font-size:calc(var(--u)*22)"><b>Si algo aparece en una sola corrida, decides tú:</b> busca en el ensayo el fragmento que cita la corrida y resuelve.</p>
+  <p class="concepto" style="font-size:calc(var(--u)*17); max-width:none"><span class="tag">Concepto</span><b>Precisión y exactitud</b>. Precisión: dos corridas dan el mismo resultado. Exactitud: el resultado es correcto según el texto. Flash-Lite respondió «no» en sus dos corridas; fue preciso, pero no exacto, porque P3 y P4 sí se superponen (ambos se apoyan en la distracción). Luna respondió «no» en una corrida y «sí» en la otra, así que no fue preciso.</p>
+  <p class="small" style="margin-top:calc(var(--u)*8)">El argumento no desarrollado y la OC que repite la cita salieron en las cuatro corridas R3 de la prueba, dos por modelo.</p>
 </section>
 
 <!-- 17 · El conteo cuesta puntos -->
@@ -265,21 +289,21 @@
 <!-- fuente: respuestas/gemini-R4a.md (5/6/4/4/6/4) -->
 <!-- fuente: resultados-prueba.md (conteo correcto 4/5/4/4/7/4; 6 párrafos, 6 citas) -->
 <section class="slide" data-block="Lo contable">
-  <p class="eyebrow">Lo contable · el conteo cuesta puntos</p>
-  <p class="small">En R0, Gemini, plan gratuito (Flash-Lite), bajó dos criterios que el ensayo cumple:</p>
+  <p class="eyebrow">Lo contable · errores de conteo</p>
+  <p class="small">En R0, Flash-Lite bajó dos criterios que el ensayo cumple:</p>
   <table class="tight" style="font-size:calc(var(--u)*17); margin-top:calc(var(--u)*8)">
     <tr><th style="width:23%">Criterio</th><th>Lo que dijo Flash-Lite</th><th style="width:22%">El ensayo</th></tr>
     <tr><td><b>Construcción de párrafos</b></td><td>Insuficiente (0): «El ensayo cuenta con 5 párrafos en total»</td><td>6 párrafos · mínimo 6</td></tr>
     <tr><td><b>Citación y referencias</b></td><td>Inicial (1): «solo utiliza 3 autores/estudios citados (Haidt, Odgers, Ward et al., Beland y Murphy)»</td><td>6 citas · mínimo 6</td></tr>
   </table>
-  <p class="small" style="margin-top:calc(var(--u)*16)">R4a, aparte: contar las oraciones de cada párrafo. Flash-Lite contra GPT-5.6 Luna, el modelo del plan gratuito de ChatGPT (corrido fuera de la interfaz):</p>
+  <p class="small" style="margin-top:calc(var(--u)*16)">En otra corrida (R4a) se pidió solo contar las oraciones de cada párrafo:</p>
   <table class="count" style="margin-top:calc(var(--u)*6)">
     <tr><th style="width:34%">Párrafo</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th></tr>
     <tr><td>Conteo correcto</td><td>4</td><td>5</td><td>4</td><td>4</td><td>7</td><td>4</td></tr>
     <tr><td>Luna</td><td>4</td><td>5</td><td>4</td><td>4</td><td>7</td><td>4</td></tr>
     <tr><td>Flash-Lite</td><td class="miss">5</td><td class="miss">6</td><td>4</td><td>4</td><td class="miss">6</td><td>4</td></tr>
   </table>
-  <p class="body" style="margin-top:calc(var(--u)*16); font-size:calc(var(--u)*21)">Quien abre el chat no sabe de antemano si su modelo cuenta como Luna o como Flash-Lite.</p>
+  <p class="body" style="margin-top:calc(var(--u)*16); font-size:calc(var(--u)*21)">Luna contó bien y Flash-Lite no. Como no se puede saber de antemano cómo va a contar el modelo que uses, el conteo se hace a mano.</p>
 </section>
 
 <!-- 18 · «Podemos» -->
@@ -294,11 +318,11 @@
     <p>«Frente a este escenario, <b>podemos sostener</b> que la restricción del celular durante la jornada escolar se justifica […]»</p>
   </div>
   <ul class="plain body" style="margin-top:calc(var(--u)*14); font-size:calc(var(--u)*20)">
-    <li>En las 2 corridas R0, con el criterio Estilo académico a la vista, ningún modelo lo marcó; en las otras 8, el prompt no lo pedía.</li>
-    <li>En R0, GPT-5.6 Luna, el modelo del plan gratuito de ChatGPT (corrido fuera de la interfaz), habló de «una enunciación predominantemente impersonal», y Gemini, plan gratuito (Flash-Lite), citó «podemos sostener» como ejemplo de enunciación impersonal.</li>
+    <li>En R0, con el criterio Estilo académico en el prompt, ningún modelo lo marcó.</li>
+    <li>Luna describió el ensayo como de «enunciación predominantemente impersonal». Flash-Lite citó «podemos sostener» como ejemplo de enunciación impersonal.</li>
     <li>En las cuatro corridas R3, la línea TESIS copia «podemos sostener» sin comentario.</li>
   </ul>
-  <p class="body" style="margin-top:calc(var(--u)*12); font-size:calc(var(--u)*21)"><b>Ctrl+F con «podemos» lo encuentra en P2.</b> Lo contable se revisa a mano. El examinador no revisa la primera persona porque el prompt no se la describe.</p>
+  <p class="body" style="margin-top:calc(var(--u)*12); font-size:calc(var(--u)*21)"><b>Ctrl+F con «podemos» lo encuentra en P2.</b> El examinador no revisa la primera persona porque su prompt no la menciona; esa revisión se hace a mano.</p>
 </section>
 
 <!-- 19 · Tu criterio propio -->
@@ -310,7 +334,7 @@
     <tr><td><b>Intermedio</b></td><td style="font-size:calc(var(--u)*18)">«Revisa la coherencia del párrafo 4.»</td><td class="small" style="font-size:calc(var(--u)*17)">Dice dónde mirar. Le falta lo observable y qué citar.</td></tr>
     <tr><td><b>No dirige</b></td><td style="font-size:calc(var(--u)*18)">«Revisa que mis argumentos sean sólidos y convincentes.»</td><td class="small" style="font-size:calc(var(--u)*17)">No dice dónde mirar ni qué cuenta como sólido: el modelo aplica su propia idea de solidez.</td></tr>
   </table>
-  <p class="small" style="margin-top:calc(var(--u)*14)">Va en la línea CRITERIO PROPIO del examinador. Elige algo que sospechas que falla en tu borrador y que la lista contable no cubre; un candidato natural es Redacción: progresión temática y conectores.</p>
+  <p class="small" style="margin-top:calc(var(--u)*14)">Va en la línea CRITERIO PROPIO del examinador. Elige algo que sospechas que falla en tu borrador y que la lista contable no cubre, por ejemplo el criterio Redacción (progresión temática y conectores).</p>
 </section>
 
 <!-- 20 · Consigna 35–50 -->
@@ -336,15 +360,30 @@
     <tr><td class="mono"><b>3</b></td><td><b>Tabla de diagnóstico</b>: hallazgo · quién lo encontró · ¿aparece en las dos corridas? · decisión.</td></tr>
   </table>
   <p class="mono" style="font-size:calc(var(--u)*18); margin-top:calc(var(--u)*12)">rubendaza.github.io/in3143-ia/guias/protocolo-revision-borrador.html</p>
-  <p class="body" style="margin-top:calc(var(--u)*18); font-size:calc(var(--u)*23); max-width:none"><b>El modelo diagnostica, no redacta; si le pides reescribir, se declara.</b></p>
-  <p class="small" style="margin-top:calc(var(--u)*12)">Declaración 2: mismo formato y misma plantilla de la Declaración 1. El prompt con tu criterio, las respuestas de las dos corridas y la tabla son su insumo.</p>
+  <p class="body" style="margin-top:calc(var(--u)*18); font-size:calc(var(--u)*23); max-width:none"><b>Regla de uso: el examinador solo diagnostica. Si le pides que reescriba, lo declaras en la Declaración 2.</b></p>
+  <p class="small" style="margin-top:calc(var(--u)*12)">Declaración 2: mismo formato y plantilla que la Declaración 1. Para escribirla usas el prompt con tu criterio, las respuestas de las dos corridas y la tabla.</p>
 </section>
 
 <!-- 22 · Cierre -->
 <section class="slide" data-block="Cierre">
-  <p class="eyebrow">Cierre</p>
-  <p class="lead">Hoy le describiste a un modelo qué es un buen ensayo para este curso, a partir de la rúbrica, y ajustaste esa descripción cuando la respuesta no servía.</p>
+  <p class="eyebrow">Cierre · esta semana</p>
+  <ul class="plain body">
+    <li>Protocolo sobre tu borrador, pasos 0 a 3, con la guía.</li>
+    <li>Guarda el prompt con tu criterio, las dos respuestas y la tabla de diagnóstico para la Declaración 2.</li>
+  </ul>
   <p class="small mono" style="margin-top:calc(var(--u)*30)">kit, guía y ensayo de demostración · rubendaza.github.io/in3143-ia</p>
+</section>
+
+<!-- Referencias -->
+<section class="slide" data-block="Referencias">
+  <p class="eyebrow" style="margin-bottom:calc(var(--u)*20)">Referencias de los conceptos</p>
+  <div class="refs">
+    <p>Carless, D., &amp; Boud, D. (2018). The development of student feedback literacy: Enabling uptake of feedback. <i>Assessment &amp; Evaluation in Higher Education, 43</i>(8), 1315–1325. https://doi.org/10.1080/02602938.2018.1463354</p>
+    <p>Dakan, R., &amp; Feller, J. (2025). <i>The AI Fluency Framework: A descriptive and normative model of human-AI interaction for higher education</i>. Higher Education Authority. https://eprints.teachingandlearning.ie/id/eprint/6805</p>
+    <p>Dell'Acqua, F., McFowland, E., III, Mollick, E., Lifshitz-Assaf, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., &amp; Lakhani, K. R. (2023). <i>Navigating the jagged technological frontier: Field experimental evidence of the effects of AI on knowledge worker productivity and quality</i> (Working Paper 24-013). Harvard Business School.</p>
+    <p>Sadler, D. R. (1989). Formative assessment and the design of instructional systems. <i>Instructional Science, 18</i>(2), 119–144.</p>
+    <p>Sharma, M., Tong, M., Korbak, T., Duvenaud, D., Askell, A., Bowman, S. R., Cheng, N., Durmus, E., Hatfield-Dodds, Z., Johnston, S. R., Kravec, S., Maxwell, T., McCandlish, S., Ndousse, K., Rausch, O., Schiefer, N., Yan, D., Zhang, M., &amp; Perez, E. (2023). <i>Towards understanding sycophancy in language models</i>. arXiv. https://doi.org/10.48550/arXiv.2310.13548</p>
+  </div>
 </section>
 
 <div class="hud">
