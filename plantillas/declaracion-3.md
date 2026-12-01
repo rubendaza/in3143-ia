@@ -16,7 +16,7 @@ Si la respuesta honesta a una pregunta es "nada", escríbelo y explica por qué 
 
 Se evalúa que las tres preguntas estén respondidas y que cada respuesta describa un caso concreto. No se evalúan la redacción, tu postura sobre la IA ni si estás de acuerdo con la lectura.
 
-**Entrega:** viernes 4 de diciembre de 2026, 23:59, en la tarea "Declaración 3" de U-Cursos, en PDF. Extensión máxima: una página.
+**Entrega:** sábado 5 de diciembre de 2026, 23:59, en la tarea "Declaración 3" de U-Cursos, en PDF. Extensión máxima: una página.
 
 ---
 
