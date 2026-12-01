@@ -8,15 +8,15 @@ IN3143 Escritura académica para las ingenierías y las ciencias · 2026-2
 
 ---
 
-Antes de responder, lee "Por encima de la vara", la lectura de cierre de la parte de IA: https://rubendaza.github.io/in3143-ia/lectura-cierre/
+Antes de responder, revisa la lectura de cierre de la parte de IA: https://rubendaza.github.io/in3143-ia/lectura-cierre/
 
-Después responde las tres preguntas sobre tu ensayo final. Cada respuesta tiene entre tres y cinco oraciones y describe un caso concreto: algo que hiciste, en qué parte del ensayo y qué resultó.
+A partir de esa lectura, reflexiona sobre lo que aprendiste y cómo usaste la IA durante el semestre. Son tres preguntas sobre tu ensayo final. Cada respuesta tiene entre tres y cinco oraciones y describe un caso concreto: algo que hiciste, en qué parte del ensayo y qué resultó.
 
 Si la respuesta honesta a una pregunta es "nada", escríbelo y explica por qué en una o dos oraciones. Es una respuesta válida y no descuenta puntos.
 
 Se evalúa que las tres preguntas estén respondidas y que cada respuesta describa un caso concreto. No se evalúan la redacción, tu postura sobre la IA ni si estás de acuerdo con la lectura.
 
-**Entrega:** sábado 5 de diciembre de 2026, 23:59, en la tarea "Declaración 3" de U-Cursos, en PDF. Extensión máxima: una página.
+**Entrega:** sábado 5 de diciembre de 2026, 23:30, en la tarea "Declaración 3" de U-Cursos, en PDF. Extensión máxima: una página.
 
 ---
 
