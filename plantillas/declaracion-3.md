@@ -8,7 +8,7 @@ IN3143 Escritura académica para las ingenierías y las ciencias · 2026-2
 
 ---
 
-Antes de responder, lee "Cuando todos contestan la prueba", la lectura de cierre de la parte de IA: https://rubendaza.github.io/in3143-ia/lectura-cierre/
+Antes de responder, lee "Por encima de la vara", la lectura de cierre de la parte de IA: https://rubendaza.github.io/in3143-ia/lectura-cierre/
 
 Después responde las tres preguntas sobre tu ensayo final. Cada respuesta tiene entre tres y cinco oraciones y describe un caso concreto: algo que hiciste, en qué parte del ensayo y qué resultó.
 
